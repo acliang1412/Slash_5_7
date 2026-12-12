@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "InputActionValue.h"
+#include "CharacterTypes.h"
 #include "SlashCharacter.generated.h"
 
 
@@ -15,13 +16,6 @@ class UCameraComponent;
 class UGroomComponent;
 class AItem;
 
-UENUM(BlueprinType)
-enum class ECharacterState : uint8 
-{
-	ECS_Unequipped UMETA(DisplayName = "UnEquipped"),
-	ECS_EquippedOneHandedWeapon UMETA(DisplayName = "Equipped One-Handed Weapon"),
-	ECS_EquippedTwoHandedWeapon UMETA(DisplayName = "Equipped Two-Handed Weapon")
-};
 
 UCLASS()
 class SLASH_5_7_API ASlashCharacter : public ACharacter
@@ -33,6 +27,7 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	FORCEINLINE void SetOverlappingItem(AItem* Item) {OverlappingItem = Item; }
+	FORCEINLINE ECharacterState GetCharacterState() const { return CharacterState; }
 protected:
 
 	virtual void BeginPlay() override;

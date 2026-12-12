@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
+#include "CharacterTypes.h"
 #include "SlashAnimInstance.generated.h"
 
 /**
@@ -28,5 +29,7 @@ class SLASH_5_7_API USlashAnimInstance : public UAnimInstance
 
 		UPROPERTY(BlueprintReadOnly, Category = "Movement")
 		bool IsFalling;
+
+		ECharacterState CharacterState; 
 
 };

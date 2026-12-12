@@ -12,6 +12,16 @@ class UInputMappingContext;
 class UInputAction;
 class USpringArmComponent;
 class UCameraComponent;
+class UGroomComponent;
+class AItem;
+
+UENUM(BlueprinType)
+enum class ECharacterState : uint8 
+{
+	ECS_Unequipped UMETA(DisplayName = "UnEquipped"),
+	ECS_EquippedOneHandedWeapon UMETA(DisplayName = "Equipped One-Handed Weapon"),
+	ECS_EquippedTwoHandedWeapon UMETA(DisplayName = "Equipped Two-Handed Weapon")
+};
 
 UCLASS()
 class SLASH_5_7_API ASlashCharacter : public ACharacter
@@ -22,7 +32,7 @@ public:
 	ASlashCharacter();
 	virtual void Tick(float DeltaTime) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
+	FORCEINLINE void SetOverlappingItem(AItem* Item) {OverlappingItem = Item; }
 protected:
 
 	virtual void BeginPlay() override;
@@ -38,6 +48,20 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = Input)
 	UInputAction* JumpAction;
+	UPROPERTY(EditAnywhere, Category = Input)
+	UInputAction* PickupAction;
+
+	
+
+	void Move(const FInputActionValue& Value);
+	void Look(const FInputActionValue& Value);
+	void Equip(const FInputActionValue& Value);
+	void MoveForward(float Value);
+	void MoveRight(float Value);
+
+private:
+
+	ECharacterState CharacterState = ECharacterState::ECS_Unequipped;
 
 	UPROPERTY(VisibleAnywhere)
 	USpringArmComponent* SpringArm;
@@ -45,13 +69,13 @@ protected:
 	UPROPERTY(VisibleAnywhere)
 	UCameraComponent* ViewCamera;
 
-	void Move(const FInputActionValue& Value);
-	void Look(const FInputActionValue& Value);
+	UPROPERTY(VisibleAnywhere, Category = "Hair")
+	UGroomComponent* Hair;
 
-	void MoveForward(float Value);
+	UPROPERTY(VisibleAnywhere, Category = "Hair")
+	UGroomComponent* Eyebrows;
 
-
-private:
-
+	UPROPERTY(VisibleInstanceOnly)
+	AItem* OverlappingItem;
 
 };
